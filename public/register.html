@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — VexVault</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Vex<span>Vault</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="nav-username-badge"></span>
+    <div id="nav-auth-buttons" style="display:flex;gap:10px;">
+      <a href="/login.html"    class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button id="nav-logout-btn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+  </div>
+  <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div id="mobile-menu">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="mobile-actions">
+    <a href="/login.html"    class="btn btn-secondary">Login</a>
+    <a href="/register.html" class="btn btn-primary">Register</a>
+  </div>
+</div>
+
+<main class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">⚡</div>
+      <h2>Vex<span>Vault</span></h2>
+      <p>Create your free account</p>
+    </div>
+
+    <div class="auth-error" id="register-error"></div>
+
+    <form class="auth-form" id="register-form" novalidate>
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="reg-username" class="form-input"
+                 placeholder="YourUsername" autocomplete="username"
+                 required minlength="3" maxlength="32">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉</span>
+          <input type="email" id="reg-email" class="form-input"
+                 placeholder="you@example.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="reg-password" class="form-input"
+                 placeholder="Min. 6 characters" autocomplete="new-password"
+                 required minlength="6">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm">Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="reg-confirm" class="form-input"
+                 placeholder="Repeat password" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <button type="submit" class="auth-submit">CREATE ACCOUNT</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="/login.html">Login here</a>
+    </div>
+  </div>
+</main>
+
+<footer style="background:var(--bg-deep);border-top:1px solid var(--border);padding:20px 0;text-align:center;">
+  <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-faint);">
+    For Custom One send me discord : <strong style="color:var(--blue);">skiderd</strong>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="/js/nav.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — VexVault</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <style>
+    .code-inputs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .code-input {
+      width: 48px;
+      height: 58px;
+      text-align: center;
+      font-size: 1.6rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-bright);
+      outline: none;
+      transition: var(--transition);
+      caret-color: var(--red);
+    }
+    .code-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(255,34,68,0.15), 0 0 12px var(--red-glow);
+      background: rgba(255,34,68,0.04);
+    }
+    .code-input.filled {
+      border-color: rgba(255,34,68,0.5);
+      color: var(--red);
+    }
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--red);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .resend-btn:disabled { color: var(--text-faint); cursor: not-allowed; text-decoration: none; }
+    .email-highlight {
+      color: var(--red);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+    .timer {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .timer.urgent { color: #f59e0b; }
+    .timer.expired { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Vex<span>Vault</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="nav-username-badge"></span>
+    <div id="nav-auth-buttons" style="display:flex;gap:10px;">
+      <a href="/login.html" class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button id="nav-logout-btn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+  </div>
+  <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">📧</div>
+      <h2>Vex<span>Vault</span></h2>
+      <p>Check your email inbox</p>
+    </div>
+
+    <p style="text-align:center;font-size:0.9rem;color:var(--text-muted);margin-bottom:6px;">
+      We sent a 6-digit code to
+    </p>
+    <p style="text-align:center;margin-bottom:20px;">
+      <span class="email-highlight" id="display-email">—</span>
+    </p>
+
+    <div class="auth-error" id="verify-error"></div>
+
+    <!-- 6 digit boxes -->
+    <div class="code-inputs">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-input" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+    </div>
+
+    <button class="auth-submit" id="verify-btn" disabled>VERIFY EMAIL</button>
+
+    <div style="text-align:center;margin-top:18px;display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <span class="timer" id="timer">⏳ Expires in <strong id="countdown">10:00</strong></span>
+      <span style="font-size:0.85rem;color:var(--text-muted);">
+        Didn't receive it?
+        <button class="resend-btn" id="resend-btn" disabled>Resend code</button>
+        <span id="resend-timer" style="color:var(--text-faint);font-size:0.8rem;"></span>
+      </span>
+    </div>
+
+    <div class="auth-footer" style="margin-top:20px;">
+      Wrong email? <a href="/register.html">Go back</a>
+    </div>
+  </div>
+</main>
+
+<footer style="background:var(--bg-deep);border-top:1px solid var(--border);padding:20px 0;text-align:center;">
+  <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-faint);">
+    For Custom One send me discord : <strong style="color:var(--blue);">skiderd</strong>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="/js/nav.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Get pending email from sessionStorage
+  const email = sessionStorage.getItem('vexvault_pending_email');
+  if (!email) { window.location.href = '/register.html'; return; }
+
+  document.getElementById('display-email').textContent = email;
+
+  const inputs   = document.querySelectorAll('.code-input');
+  const verifyBtn= document.getElementById('verify-btn');
+  const errEl    = document.getElementById('verify-error');
+  const resendBtn= document.getElementById('resend-btn');
+  const resendTimer = document.getElementById('resend-timer');
+
+  /* ── Code input logic ──────────────────────────*/
+  inputs.forEach((inp, i) => {
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g,'');
+      if (inp.value && i < inputs.length - 1) inputs[i+1].focus();
+      inp.classList.toggle('filled', !!inp.value);
+      checkFull();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !inp.value && i > 0) {
+        inputs[i-1].value = '';
+        inputs[i-1].classList.remove('filled');
+        inputs[i-1].focus();
+        checkFull();
+      }
+    });
+    inp.addEventListener('paste', e => {
+      e.preventDefault();
+      const pasted = e.clipboardData.getData('text').replace(/\D/g,'').slice(0,6);
+      pasted.split('').forEach((ch, j) => {
+        if (inputs[j]) { inputs[j].value = ch; inputs[j].classList.add('filled'); }
+      });
+      if (inputs[Math.min(pasted.length, 5)]) inputs[Math.min(pasted.length, 5)].focus();
+      checkFull();
+    });
+  });
+
+  function checkFull() {
+    const code = getCode();
+    verifyBtn.disabled = code.length !== 6;
+  }
+
+  function getCode() {
+    return Array.from(inputs).map(i => i.value).join('');
+  }
+
+  /* ── Countdown (10 min) ────────────────────────*/
+  let seconds = 600;
+  const countdownEl = document.getElementById('countdown');
+  const timerEl     = document.getElementById('timer');
+
+  const ticker = setInterval(() => {
+    seconds--;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    countdownEl.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if (seconds <= 60)  timerEl.className = 'timer urgent';
+    if (seconds <= 0) {
+      clearInterval(ticker);
+      timerEl.className = 'timer expired';
+      timerEl.textContent = '❌ Code expired — please resend';
+      verifyBtn.disabled = true;
+    }
+  }, 1000);
+
+  /* ── Resend cooldown (60s) ─────────────────────*/
+  let resendCooldown = 60;
+  const resendTick = setInterval(() => {
+    resendCooldown--;
+    resendTimer.textContent = `(${resendCooldown}s)`;
+    if (resendCooldown <= 0) {
+      clearInterval(resendTick);
+      resendBtn.disabled = false;
+      resendTimer.textContent = '';
+    }
+  }, 1000);
+
+  resendBtn.addEventListener('click', async () => {
+    resendBtn.disabled = true;
+    resendTimer.textContent = '(sending...)';
+    try {
+      const res = await fetch('/api/auth/resend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) {
+        showToast('✔ New code sent! Check your inbox.', 'success');
+        seconds = 600;
+        resendCooldown = 60;
+        inputs.forEach(i => { i.value = ''; i.classList.remove('filled'); });
+        inputs[0].focus();
+        errEl.classList.remove('show');
+      } else {
+        showToast('❌ Failed to resend. Try again.', 'error');
+        resendBtn.disabled = false;
+      }
+    } catch {
+      showToast('❌ Network error.', 'error');
+      resendBtn.disabled = false;
+    }
+  });
+
+  /* ── Verify ────────────────────────────────────*/
+  verifyBtn.addEventListener('click', async () => {
+    const code = getCode();
+    errEl.classList.remove('show');
+    verifyBtn.disabled    = true;
+    verifyBtn.textContent = 'VERIFYING...';
+
+    try {
+      const res  = await fetch('/api/auth/verify', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ email, code })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data.error === 'wrong_code')   errEl.textContent = '❌ Wrong code. Please try again.';
+        else if (data.error === 'code_expired') errEl.textContent = '❌ Code expired. Please resend.';
+        else errEl.textContent = '❌ Verification failed. Try again.';
+        errEl.classList.add('show');
+        verifyBtn.disabled    = false;
+        verifyBtn.textContent = 'VERIFY EMAIL';
+        // Shake inputs
+        inputs.forEach(i => { i.style.borderColor = 'var(--red)'; });
+        setTimeout(() => inputs.forEach(i => i.style.borderColor = ''), 1000);
+        return;
+      }
+
+      sessionStorage.removeItem('vexvault_pending_email');
+      showToast('✔ Email verified! Redirecting to login...', 'success');
+      setTimeout(() => { window.location.href = '/login.html'; }, 1200);
+
+    } catch {
+      errEl.textContent = '❌ Network error.';
+      errEl.classList.add('show');
+      verifyBtn.disabled    = false;
+      verifyBtn.textContent = 'VERIFY EMAIL';
+    }
+  });
+
+  inputs[0].focus();
+});
+</script>
+</body>
+</html>

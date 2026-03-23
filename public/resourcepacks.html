@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Packs — VexVault</title>
+  <meta name="description" content="Download free Minecraft resource packs from VexVault.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/cards.css">
+  <link rel="stylesheet" href="/css/upload.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Vex<span>Vault</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html" class="active">Resource Packs</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="nav-username-badge"></span>
+    <div id="nav-auth-buttons" style="display:flex;gap:10px;">
+      <a href="/login.html"    class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button id="nav-logout-btn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+  </div>
+  <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div id="mobile-menu">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="mobile-actions">
+    <a href="/login.html"    class="btn btn-secondary">Login</a>
+    <a href="/register.html" class="btn btn-primary">Register</a>
+  </div>
+</div>
+
+<main class="page-section">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="section-header">
+      <span class="badge badge-blue" style="margin-bottom:16px;">📦 Free Downloads</span>
+      <h2>
+        <span class="gradient-text-blue">Resource</span> Packs
+      </h2>
+      <p>
+        <span id="pack-count">—</span> packs available · ZIP files ready for your Minecraft client
+      </p>
+      <div class="line" style="background:var(--blue);box-shadow:0 0 10px var(--blue-glow);"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="page-controls">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search resource packs...">
+      </div>
+      <button id="upload-pack-btn" class="btn btn-primary" style="display:none;">
+        ⬆ Upload Resource Pack
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="cards-grid" id="packs-grid">
+      <div class="spinner"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer style="background:var(--bg-deep);border-top:1px solid var(--border);padding:32px 0;text-align:center;margin-top:60px;">
+  <div style="font-family:var(--font-heading);font-size:1.3rem;color:var(--text-bright);letter-spacing:.08em;margin-bottom:8px;">
+    Vex<span style="color:var(--red);">Vault</span>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-muted);margin:10px 0;">
+    For Custom One send me discord : <strong style="color:var(--blue);">skiderd</strong>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-faint);">
+    © 2025 VexVault · Created by VexVault · All resource packs are free to download
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="/js/nav.js"></script>
+<script src="/js/upload.js"></script>
+<script src="/js/resourcepacks.js"></script>
+</body>
+</html>

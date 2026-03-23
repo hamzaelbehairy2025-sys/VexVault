@@ -1,0 +1,19 @@
+[
+  {
+    "id": "admin-001",
+    "username": "Hamza",
+    "email": "hamza.elbehairy2025@gmail.com",
+    "password": "$2a$10$kFslrpcs.KUt8.RVwUzCyuR8zuKj5VFwvRnxhum/2RGzacn5RItP2",
+    "isAdmin": true,
+    "createdAt": "2026-03-23T00:29:08.123Z"
+  },
+  {
+    "id": "e382a871-8f28-484c-a79c-02de1dbe1ba2",
+    "username": "523",
+    "email": "hamza.said.elbehairy.19@gmail.com",
+    "password": "$2a$10$oMHxRgkAcoMRZGgIejR.yOSjDGgoeMRVDSCq0XPCZXs9JoIopZyM6",
+    "isAdmin": false,
+    "verified": true,
+    "createdAt": "2026-03-23T00:44:09.262Z"
+  }
+]

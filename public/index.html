@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VexVault — Premium Minecraft Resources</title>
+  <meta name="description" content="Download free Minecraft plugins and resource packs crafted by professionals.">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/hero.css">
+  <style>
+    body { padding-top: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Vex<span>Vault</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span id="nav-username-badge"></span>
+    <div id="nav-auth-buttons" style="display:flex;gap:10px;">
+      <a href="/login.html"    class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button id="nav-logout-btn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+  </div>
+
+  <button class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="mobile-actions">
+    <a href="/login.html"    class="btn btn-secondary">Login</a>
+    <a href="/register.html" class="btn btn-primary">Register</a>
+  </div>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">⚡ Free Downloads · No Paywalls</div>
+
+    <h1 class="hero-title">
+      <span class="hero-title-brand">Welcome to</span>
+      <span class="hero-title-accent">VexVault</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      The ultimate hub for premium Minecraft plugins and resource packs.
+      Download, play, and build — completely free.
+    </p>
+
+    <div class="hero-cta">
+      <a href="/plugins.html"      class="btn btn-primary">🧩 Browse Plugins</a>
+      <a href="/resourcepacks.html" class="btn btn-secondary">📦 Resource Packs</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-plugins">—</span>
+        <span class="stat-label">Plugins</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-packs">—</span>
+        <span class="stat-label">Resource Packs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-downloads">—</span>
+        <span class="stat-label">Total Downloads</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FEATURES ══════════════ -->
+<section class="features-strip">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="gradient-text">Why VexVault?</h2>
+      <p>Everything you need in one place</p>
+      <div class="line"></div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>100% Free</h4>
+        <p>Every plugin and resource pack is completely free to download. No hidden fees, no subscriptions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡</div>
+        <h4>Verified & Safe</h4>
+        <p>All uploads go through admin review ensuring clean, safe, and working files every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <h4>Minecraft Plugins</h4>
+        <p>From combat tweaks to full-game mechanics — plugins built for the latest server versions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h4>Resource Packs</h4>
+        <p>Transform your Minecraft experience with unique textures and immersive visual overhauls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider" style="margin:0;"></div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Vex<span>Vault</span></div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/plugins.html">Plugins</a>
+      <a href="/resourcepacks.html">Resource Packs</a>
+      <a href="/login.html">Login</a>
+      <a href="/register.html">Register</a>
+    </div>
+    <div class="footer-discord">
+      For Custom One send me discord : <strong>skiderd</strong>
+    </div>
+    <div class="footer-copy">
+      © 2025 VexVault · Created by VexVault · All files are free to download
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="/js/nav.js"></script>
+<script>
+  // Load live stats
+  (async () => {
+    try {
+      const [plugins, packs] = await Promise.all([
+        fetch('/api/plugins').then(r => r.json()),
+        fetch('/api/resourcepacks').then(r => r.json())
+      ]);
+      const totalDl = [...plugins, ...packs].reduce((s, x) => s + (x.downloads||0), 0);
+      document.getElementById('stat-plugins').textContent   = plugins.length;
+      document.getElementById('stat-packs').textContent     = packs.length;
+      document.getElementById('stat-downloads').textContent = formatNum(totalDl);
+    } catch { /* server might not be up yet */ }
+  })();
+</script>
+</body>
+</html>

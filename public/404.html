@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — VexVault</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .error-code {
+      font-family: var(--font-heading);
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--red), #ff7849);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px var(--red-glow));
+      margin-bottom: 16px;
+    }
+    .error-title {
+      font-size: 1.8rem;
+      color: var(--text-bright);
+      margin-bottom: 12px;
+    }
+    .error-msg { color: var(--text-muted); margin-bottom: 32px; }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Vex<span>Vault</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/plugins.html">Plugins</a></li>
+    <li><a href="/resourcepacks.html">Resource Packs</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="nav-username-badge"></span>
+    <div id="nav-auth-buttons" style="display:flex;gap:10px;">
+      <a href="/login.html"    class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+    </div>
+    <button id="nav-logout-btn" class="btn btn-secondary btn-sm" style="display:none;">Logout</button>
+  </div>
+</nav>
+
+<main class="error-page">
+  <div>
+    <div class="error-code">404</div>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-msg">Looks like this page doesn't exist in the vault.</p>
+    <a href="/" class="btn btn-primary">⬅ Back to Home</a>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+<script src="/js/nav.js"></script>
+</body>
+</html>
